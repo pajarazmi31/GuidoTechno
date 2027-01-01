@@ -4,23 +4,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beranda - Solusi Digital & Layanan Bisnis</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- SEO Utama -->
+  <title>Guido Techno | Jasa Pembuatan Website dan Solusi Digital</title>
+
+  <meta name="description"
+    content="Guido Techno menyediakan jasa pembuatan website, pengembangan software, konsultasi IT, layanan pembayaran listrik, dan penyediaan ATK untuk bisnis dan instansi di Indonesia.">
+
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Guido Techno">
+  <meta name="language" content="id">
+
+  <link rel="canonical" href="https://guidotechno.id/">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="{{ asset('assets/images/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('assets/images/favicon.png') }}">
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:title"
+    content="Guido Techno | Jasa Pembuatan Website dan Solusi Digital">
+  <meta property="og:description"
+    content="Mitra teknologi terpercaya untuk pengembangan website, software, konsultasi IT, dan kebutuhan bisnis Anda.">
+  <meta property="og:url" content="https://guidotechno.id/">
+  <meta property="og:site_name" content="Guido Techno">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:image"
+    content="{{ asset('assets/images/logo.png') }}">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title"
+    content="Guido Techno | Solusi Digital">
+  <meta name="twitter:description"
+    content="Menghadirkan inovasi digital dan membangun solusi masa depan.">
+  <meta name="twitter:image"
+    content="{{ asset('assets/images/logo.png') }}">
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
+  <!-- Vite -->
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-  <!-- Alpine.js untuk menu mobile, navbar scroll, filter karya & accordion FAQ -->
+  <!-- Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Model Viewer 3D -->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js">
+  </script>
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "Organization",
+      "name": "Guido Techno",
+      "url": "https://guidotechno.id/",
+      "logo": "https://guidotechno.id/assets/images/logo.png",
+      "description": "Guido Techno menyediakan layanan pengembangan website, software, konsultasi IT, pembayaran listrik, dan penyediaan ATK."
+    }
+  </script>
 
   <style>
     [x-cloak] {
@@ -199,7 +251,7 @@
 <body class="bg-white text-slate-900 font-sans antialiased overflow-x-hidden">
 
   <!-- ==================== NAVBAR FIXED (IKUT SAAT DI-SCROLL) ==================== -->
-<header
+  <header
     x-data="{ open: false, scrolled: false }"
     x-init="scrolled = window.scrollY > 24; window.addEventListener('scroll', () => { scrolled = window.scrollY > 24 })"
     :class="scrolled ? 'bg-white/80 backdrop-blur-md border-b border-blue-100/80 shadow-sm' : 'bg-transparent'"
@@ -224,19 +276,19 @@
         </a>
       </nav>
 
-<!-- Desktop CTA -->
+      <!-- Desktop CTA -->
       <div class="hidden md:flex items-center gap-2.5">
         <a href="{{ $contents['hero_cta_link'] ?? '#contact' }}" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition shadow-sm">
           {{ $contents['hero_cta_text'] ?? 'Konsultasi Gratis' }}
         </a>
         @auth
-          <a href="/admin/dashboard" title="Dashboard Admin" aria-label="Dashboard Admin" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 transition shadow-sm">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          </a>
+        <a href="/admin/dashboard" title="Dashboard Admin" aria-label="Dashboard Admin" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 transition shadow-sm">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        </a>
         @else
-          <a href="{{ url('/login') }}" title="Login Admin" aria-label="Login Admin" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 hover:border-blue-600 transition shadow-sm">
-            <i data-lucide="log-in" class="w-4 h-4"></i>
-          </a>
+        <a href="{{ url('/login') }}" title="Login Admin" aria-label="Login Admin" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-blue-600 text-slate-700 hover:text-white border border-blue-100 hover:border-blue-600 transition shadow-sm">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+        </a>
         @endauth
       </div>
 
