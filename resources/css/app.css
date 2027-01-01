@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand-50: #eef6ff;
+    --color-brand-100: #d9ecff;
+    --color-brand-500: #2575fc;
+    --color-brand-600: #1a60e6;
+    --color-brand-900: #07122b;
+    --color-brand-950: #040a18;
+}

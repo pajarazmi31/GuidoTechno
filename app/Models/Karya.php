@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Karya extends Model
+{
+    protected $fillable = [
+        'judul',
+        'deskripsi',
+        'bulan_tahun',
+        'gambar',
+    ];
+}
